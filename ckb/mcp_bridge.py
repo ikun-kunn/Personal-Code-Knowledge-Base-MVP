@@ -3,6 +3,7 @@
 import os
 from contextlib import asynccontextmanager
 from datetime import timedelta
+from os.path import normcase
 from pathlib import Path
 
 from mcp import ClientSession, StdioServerParameters
@@ -80,7 +81,7 @@ def register_bridge(server, root: Path, home: Path, upstream_names: list[str]):
         if capability not in definitions:
             raise ValueError("Choose a name returned by list_local_capabilities")
         path = definitions[capability]
-        if path.resolve() != path:
+        if normcase(str(path.resolve())) != normcase(str(path)):
             raise ValueError("Definition moved. Restart the bridge to rediscover it")
         if path.stat().st_size > 128_000:
             raise ValueError("Definition is larger than 128 KB")

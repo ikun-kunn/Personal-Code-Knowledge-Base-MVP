@@ -3,11 +3,16 @@
     ".py",
     ".js",
     ".jsx",
+    ".mjs",
+    ".cjs",
     ".ts",
     ".tsx",
+    ".mts",
+    ".cts",
     ".go",
     ".rs",
     ".java",
+    ".vue",
     ".md"
   ],
   "exclude": [

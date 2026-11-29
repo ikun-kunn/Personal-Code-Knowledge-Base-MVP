@@ -1,7 +1,13 @@
 .ckb/index.sqlite3*
+.ckb/contracts/
+.ckb/context-receipts/
+.ckb/harness/
+/.codex/config.toml
+/.codex/hooks.json
 __pycache__/
 *.py[cod]
 .pytest_cache/
 *.egg-info/
 tests/.tmp/
 .mcp-test/
+.venv/

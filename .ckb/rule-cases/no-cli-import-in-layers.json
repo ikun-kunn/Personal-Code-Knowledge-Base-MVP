@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "cases": [
+    {"name": "inner import violates layering", "source": "from .cli import main\n", "expect": 1},
+    {"name": "two CLI imports are counted", "source": "from .cli import main\nfrom .cli import _parser\n", "expect": 2},
+    {"name": "core dependency is allowed", "source": "from .core import init\n", "expect": 0}
+  ]
+}

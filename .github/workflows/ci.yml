@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.10", "3.12", "3.14"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install with optional extras
+        run: python -m pip install -e ".[languages,mcp,lint]"
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Validate knowledge cards
+        run: python -m ckb check
+      - name: Verify rule case suites
+        run: python -m ckb rule test --require-cases
+      - name: Enforce executable rule cards
+        run: python -m ckb lint
+      - name: Measure labelled retrieval coverage
+        run: python -m ckb benchmark
